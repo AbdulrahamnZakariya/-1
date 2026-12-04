@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملف الاعتماد — موافق / غير موافق | معارج × كيان الماسية</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.funnel{display:flex;gap:0;margin:26px 0 8px;flex-wrap:wrap}
+.funnel div{flex:1;min-width:130px;background:rgba(255,255,255,.08);padding:12px 16px;clip-path:polygon(100% 0,92% 50%,100% 100%,8% 100%,0 50%,8% 0);text-align:center;font-size:14px;color:#c9d3dc;margin-left:-10px}
+.funnel div.done{background:rgba(31,122,77,.55);color:#fff}.funnel div.now{background:var(--gold);color:#fff;font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:99px;font-family:inherit;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:10px 20px;transition:border .2s,background .2s}
+.item.yes{border-color:#9fd3b6;background:#f6fbf8}.item.no{border-color:#f0b7b0;background:#fdf7f6;opacity:.85}.item.edit{border-color:#f1d29a;background:#fffbf3}
+.item h4{margin:0;font-size:17px}.item .co{font-size:12px;color:var(--mute)}.item p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.item .pr{font-weight:700;font-family:"Readex Pro";white-space:nowrap;text-align:left}.item .pr small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.dec{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dec label{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-size:14px;display:flex;gap:6px;align-items:center;background:#fff}
+.dec input[type=radio]{accent-color:var(--ink)}
+.dec input[type=text]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:14px}
+.sum{position:sticky;bottom:0;background:var(--ink);color:#fff;border-radius:18px 18px 0 0;padding:16px 22px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px;z-index:4}
+.sum span{display:block;font-size:12px;color:#9fb0bf}.sum b{font-size:20px;font-family:"Readex Pro"}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.sig input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px}
+.sig label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+canvas{width:100%;height:140px;border:1px dashed #b9c2cc;border-radius:12px;background:#fff;touch-action:none}
+.rules li{margin-bottom:6px}
+@media(max-width:700px){.sum{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}.item .pr{text-align:right}}
+@media print{.tabs,.no-print{display:none!important}.sum{position:static;border-radius:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.item{break-inside:avoid}.dec label:not(:has(input:checked)){display:none}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <span class="tag">ملف الاعتماد · يُعبّأ مع العميل أثناء الاجتماع</span>
+  <h1>اعتماد البنود: موافق / غير موافق / يحتاج تعديل</h1>
+  <p>اختاروا قراركم في كل بند. البند المعتمد ندخله في التنفيذ مباشرة. البند المرفوض لا ننفذه. البند الذي يحتاج تعديلاً نعيد صياغته خلال 48 ساعة ونعرضه مرة أخرى.</p>
+  <div class="funnel"><div class="done">① الفحص والتحليل ✓</div><div class="done">② العرض ✓</div><div class="now">③ الاعتماد</div><div>④ التنفيذ</div><div>⑤ التسليم والقياس</div></div>
+</div></header>
+<main><section><div class="wrap">
+  <div class="grid g2 no-print" style="margin-bottom:20px">
+    <div class="card"><h4>بيانات الاجتماع</h4>
+      <div class="sig" style="margin-top:10px"><div><label>الشركة</label><select id="company" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit"><option value="all">الشركتان (عرض مجموعة)</option><option value="M">معارج العقارية</option><option value="K">كيان الماسية العقارية</option></select></div><div><label>نموذج الشراكة</label><select id="model" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit"><option value="fixed">① اشتراك ثابت</option><option value="hybrid">② هجين (خصم 50% + 0.5% من المبيعات)</option></select></div></div>
+    </div>
+    <div class="card"><h4>قواعد الاعتماد</h4><ul class="rules" style="margin:8px 0 0;padding-right:18px;color:var(--ink2);font-size:14.5px"><li>خصم مجموعة 15% يُطبّق تلقائياً عند اعتماد بنود للشركتين.</li><li>البنود المجانية (🎁) تُنفَّذ حتى لو رُفض الباقي.</li><li>إذا لم يُعتمد أي بند أساسي (★)، نتوقف بعد تسليم الهدايا ولا نكمل العمل.</li></ul></div>
+  </div>
+  <div class="tabs no-print" id="tabs"><button class="on" data-f="">كل البنود</button><button data-f="M">معارج</button><button data-f="K">كيان</button><button data-f="pending">لم يُقرّر بعد</button></div>
+  <div id="list"></div>
+  <div class="sum" id="sum">
+    <div><span>بنود معتمدة</span><b id="sYes">0</b></div>
+    <div><span>مرة واحدة (بعد الخصم)</span><b id="sOne">0</b></div>
+    <div><span>شهري (بعد الخصم)</span><b id="sMon">0</b></div>
+    <div><span>إجمالي السنة الأولى</span><b id="sYear">0</b></div>
+    <div><span>القرار</span><b id="sGo" style="font-size:16px">—</b></div>
+  </div>
+
+  <h3 style="margin-top:36px">التوقيع والاعتماد</h3>
+  <div class="card">
+    <div class="sig">
+      <div><label>اسم المعتمِد</label><input id="sigName"></div>
+      <div><label>المنصب</label><input id="sigRole"></div>
+      <div><label>التاريخ</label><input id="sigDate" type="date"></div>
+      <div><label>عن فريقنا</label><input value="بحضور أ. عاطف الصعدي"></div>
+    </div>
+    <label style="font-size:13px;color:var(--mute);display:block;margin:14px 0 4px">التوقيع</label>
+    <canvas id="pad"></canvas>
+    <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="window.print()">🖨️ طباعة أو حفظ PDF</button>
+      <button class="btn ghost" onclick="exportCSV()">⬇️ تصدير Excel (CSV)</button>
+      <button class="btn ghost" onclick="clearPad()">مسح التوقيع</button>
+      <button class="btn ghost" onclick="if(confirm('مسح كل القرارات؟')){localStorage.removeItem(KEY);location.reload()}">إعادة تعيين</button>
+    </div>
+  </div>
+</div></section></main>
+<script>
+// [code, company, title, desc, oneTime, monthly, core, gift]
+const ITEMS=[
+['M-00','M','🎁 إصلاح رابط البايو في انستقرام','maarejj.com يعطي 403 حالياً. نوجّهه أو ننشئ صفحة روابط مؤقتة.',0,0,0,1],
+['M-01','M','باقة الإنقاذ الفوري (7 أيام)','صفحة هبوط بدل صفحة الصيانة، وGoogle Business، والبكسلات، و6 قصص مثبّتة، وتوحيد النطاقات.',6500,0,1,0],
+['M-02','M','الموقع الجديد الكامل','التصميم المعروض، عربي وإنجليزي، ولوحة تحكم للوحدات، وحاسبة تمويل، وحجز، وبوابة وسطاء، وSEO.',38000,0,1,0],
+['M-03','M','وكيل المبيعات الذكي','واتساب والموقع ورسائل انستقرام، 24/7: يؤهل العميل ويرسل عروضاً مخصصة ويحجز الزيارات.',18000,3500,1,0],
+['M-04','M','CRM ولوحة الإدارة','تقييم العملاء وتوزيعهم ومتابعة المندوبين، ولوحة يومية.',9000,1000,0,0],
+['M-05','M','المحتوى والسوشيال والإعلانات','12 ريلز و16 تصميماً شهرياً، وإدارة الإعلانات.',0,12000,0,0],
+['M-06','M','حقيبة البيع (لمشروع خلف جدة بارك)','بروشور، وكتيّب أسعار، وتأثيث افتراضي، وفيديو ثلاثي الأبعاد.',14000,0,0,0],
+['M-07','M','دراسة جدوى سريعة (أرض واحدة)','السوق، والمنافسون، والمزيج الأمثل، ونموذج مالي Excel، وعرض للمستثمر.',22000,0,0,0],
+['M-08','M','أكاديمية المبيعات بالذكاء الاصطناعي','ورشتان، ومحاكي عملاء، وسكربتات، وتقييم شهري.',8500,0,0,0],
+['K-00','K','🎁 تصحيح قائمة «سجّل اهتمامك»','النموذج المنبثق يعرض مشاريع مباعة ويخفي ذا سويت وكلوفر وميسان.',0,0,0,1],
+['K-01','K','حزمة الإصلاحات العاجلة','توحيد الأرقام، ومصدر أسعار واحد، وإصلاح Linktree، ودمج GTM، ومراجعة لغوية.',4500,0,1,0],
+['K-02','K','تقوية الأمان والأداء','PHP 8.3، ورؤوس الأمان، والتحقق الثنائي، وWebP، وتخزين Cloudflare. حجم أقل من 1.5MB.',7500,0,0,0],
+['K-03','K','سباق إطلاق «ميسان» (14 يوماً)','تأهيل المسجلين آلياً، و4 مسارات رسائل، و8 ريلز و12 تصميماً، ويوم VIP، وتقرير يومي.',24000,0,1,0],
+['K-04','K','وكيل المبيعات الذكي متعدد اللغات','مربوط بجداول الأسعار الحية، عربي وإنجليزي وأردو وإندونيسي.',22000,4000,1,0],
+['K-05','K','بوابة المشتري الأجنبي (EN)','نسخة ‎/en/‎ مفهرسة مع hreflang، ودليل التملك للأجانب، وحملة بحث.',18000,0,0,0],
+['K-06','K','مساعد اتحاد الملاك الذكي','طلبات صيانة وتصنيف ومتابعة واستبيانات رضا.',12000,1500,0,0],
+['K-07','K','بوابة الوسطاء 2.0','روابط تتبع، ولوحة عمولات، ومواد بهوية كل وسيط.',16000,0,0,0],
+['K-08','K','نشرة السوق ولوحة المنافسين','رصد أسعار المنافسين شهرياً، وتوصيات تسعير.',0,3500,0,0],
+['K-09','K','أكاديمية كيان: محاكي المبيعات','تدريب على اعتراضات السعر، وفرز طلبات التوظيف آلياً.',9500,0,0,0],
+];
+const KEY='approval-jeddah-2026';let st=JSON.parse(localStorage.getItem(KEY)||'{}');let filt='';
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function save(){st._company=company.value;st._model=model.value;localStorage.setItem(KEY,JSON.stringify(st));}
+function render(){const c=company.value;list.innerHTML=ITEMS.filter(i=>(c==='all'||i[1]===c)&&(!filt||(filt==='pending'?!(st[i[0]]&&st[i[0]].d):i[1]===filt))).map(i=>{const s=st[i[0]]||{};return `<div class="item ${s.d||''}" id="it-${i[0]}"><div><div class="co">${i[0]} · ${i[1]==='M'?'معارج العقارية':'كيان الماسية'} ${i[6]?'· ★ أساسي':''}</div><h4>${i[2]}</h4><p>${i[3]}</p></div><div class="pr">${i[7]?'مجاني':(i[4]?fmt(i[4])+' ر.س':'')}${i[5]?`<small>+ ${fmt(i[5])} ر.س / شهر</small>`:''}</div><div class="dec"><label><input type="radio" name="${i[0]}" value="yes" ${s.d==='yes'?'checked':''}> ✅ موافق</label><label><input type="radio" name="${i[0]}" value="no" ${s.d==='no'?'checked':''}> ❌ غير موافق</label><label><input type="radio" name="${i[0]}" value="edit" ${s.d==='edit'?'checked':''}> ✏️ يحتاج تعديل</label><input type="text" placeholder="ملاحظات أو تعديل مطلوب…" value="${(s.n||'').replace(/"/g,'&quot;')}" data-n="${i[0]}"></div></div>`}).join('');
+ list.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{st[r.name]={...(st[r.name]||{}),d:r.value};save();render();});
+ list.querySelectorAll('input[data-n]').forEach(t=>t.oninput=()=>{st[t.dataset.n]={...(st[t.dataset.n]||{}),n:t.value};save();});
+ total();}
+function total(){const c=company.value;const items=ITEMS.filter(i=>(c==='all'||i[1]===c));const yes=items.filter(i=>st[i[0]]&&st[i[0]].d==='yes');
+ const both=yes.some(i=>i[1]==='M'&&!i[7])&&yes.some(i=>i[1]==='K'&&!i[7]);let disc=both?0.85:1;const hyb=model.value==='hybrid'?0.5:1;
+ const one=yes.reduce((a,i)=>a+i[4],0)*disc*hyb,mon=yes.reduce((a,i)=>a+i[5],0)*disc*hyb;
+ sYes.textContent=yes.length+' / '+items.length;sOne.textContent=fmt(one);sMon.textContent=fmt(mon);sYear.textContent=fmt(one+mon*12)+(both?' (خصم 15%)':'');
+ const core=yes.some(i=>i[6]);const decided=items.every(i=>st[i[0]]&&st[i[0]].d);
+ sGo.textContent=core?'✅ نكمل التنفيذ':(decided?'⛔ نتوقف بعد الهدايا':'… بانتظار القرار');
+ if(model.value==='hybrid')sGo.textContent+=' · + 0.5% من المبيعات';}
+company.onchange=()=>{save();render()};model.onchange=()=>{save();total()};
+if(st._company)company.value=st._company;if(st._model)model.value=st._model;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render();});
+function exportCSV(){const rows=[['البند','الشركة','العنوان','مرة واحدة','شهري','القرار','ملاحظات']];const L={yes:'موافق',no:'غير موافق',edit:'يحتاج تعديل'};ITEMS.forEach(i=>{const s=st[i[0]]||{};rows.push([i[0],i[1]==='M'?'معارج':'كيان',i[2],i[4],i[5],L[s.d]||'لم يُقرّر',s.n||''])});
+ const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='اعتماد-البنود.csv';a.click();}
+// signature pad
+const pad=document.getElementById('pad'),ctx=pad.getContext('2d');function sz(){const r=pad.getBoundingClientRect();pad.width=r.width*2;pad.height=r.height*2;ctx.scale(2,2);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#0f1a24';}sz();
+let dr=false;const pt=e=>{const r=pad.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+pad.onpointerdown=e=>{dr=true;ctx.beginPath();ctx.moveTo(...pt(e))};pad.onpointermove=e=>{if(dr){ctx.lineTo(...pt(e));ctx.stroke()}};window.onpointerup=()=>dr=false;
+function clearPad(){ctx.clearRect(0,0,pad.width,pad.height)}
+sigDate.valueAsDate=new Date();render();
+</script>
+</body></html>

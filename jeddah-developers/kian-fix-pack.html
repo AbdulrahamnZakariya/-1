@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حزمة إصلاحات كيان الماسية — جاهزة للتطبيق</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <span class="tag">تسليم فني · kian-d.com</span>
+  <h1>حزمة إصلاحات كيان الماسية</h1>
+  <p>كل إصلاح هنا جاهز للنسخ والتطبيق. ننصح بالتطبيق أولاً على نسخة تجريبية (Staging)، مع نسخة احتياطية كاملة قبل أي تعديل.</p>
+</div></header>
+<nav class="toc"><div class="wrap"><a href="#k1">K1 النموذج</a><a href="#k2">K2 الأرقام</a><a href="#k3">K3 الأسعار</a><a href="#k4">K4 Linktree</a><a href="#k5">K5 الإنجليزية</a><a href="#sec">K6 الأمان</a><a href="#k7">K7 الأداء</a><a href="#k8">K8 التتبع</a><a href="#k9">K9 النصوص</a></div></nav>
+<main>
+<section id="k1"><div class="wrap">
+  <div class="eyebrow">K1 · حرج · مجاني</div>
+  <h2>تصحيح قائمة «العقار» في النموذج المنبثق</h2>
+  <p class="lead"><b>المشكلة:</b> القائمة تعرض Grand LOFT، وذا لوفت، والمشاريع 107 إلى 117، وكيان ريزيدنس، وأغلبها مباع بالكامل. ولا تعرض ميسان وكلوفر والمحمدية هيلز وذا سويت ومشروع 125.<br><b>الحل الفوري (5 دقائق):</b> وسم HTML مخصص في GTM، أو كود في التذييل، يعيد بناء الخيارات:</p>
+<pre>&lt;script&gt;
+/* Kian — إصلاح قائمة المشاريع في نموذج «سجّل اهتمامك» */
+(function(){
+  var AVAILABLE = [
+    'ميسان — قريبًا','كلوفر — الخالدية','المحمدية هيلز — المحمدية',
+    'ذا سويت — أبحر الجنوبية','قراند لوفت — أبحر الجنوبية',
+    'مشروع 125 — النهضة','مشروع 114 — النزهة','غير محدد / أريد استشارة'
+  ];
+  function fix(root){
+    (root||document).querySelectorAll('select').forEach(function(s){
+      var txt = Array.from(s.options).map(function(o){return o.text}).join('|');
+      if (txt.indexOf('مشروع 107') === -1 || s.dataset.kdFixed) return;
+      var first = s.options[0] ? s.options[0].outerHTML : '';
+      s.innerHTML = first + AVAILABLE.map(function(p){return '&lt;option value="'+p+'"&gt;'+p+'&lt;/option&gt;'}).join('');
+      s.dataset.kdFixed = '1';
+    });
+  }
+  fix();
+  new MutationObserver(function(m){ fix(); }).observe(document.body,{childList:true,subtree:true});
+})();
+&lt;/script&gt;</pre>
+  <p><b>الحل الدائم:</b> بما أن الموقع يستخدم إضافة مخصّصة باسم <code>kian-projects</code>، تُبنى خيارات النموذج من نفس مصدر بيانات المشاريع، وبشرط «الحالة ≠ مباع بالكامل». بهذا تظهر أي إضافة مشروع جديد في النموذج تلقائياً. ونضيف حقلاً مخفياً <code>source_page</code> لنعرف من أي صفحة جاء العميل.</p>
+</div></section>
+
+<section id="k2"><div class="wrap">
+  <div class="eyebrow">K2 · حرج</div>
+  <h2>توحيد أرقام الشركة</h2>
+  <table><tr><th>المكان</th><th>النص الحالي</th><th>المقترح (بعد اعتماد الإدارة للأرقام)</th></tr>
+  <tr><td>وصف الصفحة (Meta) والمقدمة</td><td>منذ 2021: +40 مشروعًا و+600 وحدة في 10 أحياء</td><td rowspan="2">«مطوّر عقاري في جدة يقوده فريق بخبرة تتجاوز 15 عامًا. منذ تأسيس كيان الماسية في 2021 نفّذنا +40 مشروعًا سكنيًا و+600 وحدة في 10 أحياء.»<br><small style="color:var(--mute)">إذا كان رقم 2,500 وحدة يشمل خبرة الفريق قبل الشركة، نكتب ذلك صراحة، أو نعتمد رقماً واحداً.</small></td></tr>
+  <tr><td>العدّادات (الرئيسية ومن نحن)</td><td>+15 سنة · +2,500 وحدة · +1.2M م²</td></tr></table>
+</div></section>
+
+<section id="k3"><div class="wrap">
+  <div class="eyebrow">K3</div><h2>مصدر أسعار واحد</h2>
+  <p class="lead">منشور انستقرام «ذا سويت» يقول: تبدأ من 425 ألف. والموقع يقول: يبدأ من 370,000 ر.س. نقترح جدول أسعار مركزياً (Google Sheet أو قاعدة بيانات الإضافة) يغذّي صفحات المشاريع، ورسائل الوكيل الذكي، وقوالب التصاميم. وكل تصميم إعلاني يُراجع آلياً مقابل الجدول قبل النشر.</p>
+</div></section>
+
+<section id="k4"><div class="wrap">
+  <div class="eyebrow">K4</div><h2>إصلاح Linktree</h2>
+  <table><tr><th>الحالي (معطوب)</th><th>المقترح</th></tr>
+  <tr><td><code>https://maps.app.goo.gl/FY5NdDG5osHxbEDQ6https://maps.app.goo.gl/73Aoi4zDJkVNjWUX6</code></td><td>رابطان منفصلان: «📍 مركز المبيعات» و«🏢 المقر الرئيسي (البساتين، شارع السلام)». والأفضل نقل كل الروابط إلى <code>kian-d.com/links</code> مع UTM لكل زر.</td></tr></table>
+</div></section>
+
+<section id="k5"><div class="wrap">
+  <div class="eyebrow">K5</div><h2>نسخة إنجليزية قابلة للفهرسة</h2>
+  <p class="lead">زر EN الحالي يترجم داخل المتصفح بدون رابط مستقل. المطلوب: مسار ‎/en/‎ لكل صفحة (WPML أو Polylang، أو قوالب مخصصة في kian-projects)، مع الوسوم التالية في <code>&lt;head&gt;</code>:</p>
+<pre>&lt;link rel="alternate" hreflang="ar-SA" href="https://kian-d.com/projects/the-suite/" /&gt;
+&lt;link rel="alternate" hreflang="en"    href="https://kian-d.com/en/projects/the-suite/" /&gt;
+&lt;link rel="alternate" hreflang="x-default" href="https://kian-d.com/projects/the-suite/" /&gt;</pre>
+  <p>ونضيف بيانات منظّمة (Schema) من نوع <code>RealEstateListing</code> و<code>Offer</code> بالسعر لكل نموذج، لتظهر الأسعار في نتائج جوجل.</p>
+</div></section>
+
+<section id="sec"><div class="wrap">
+  <div class="eyebrow">K6 · تقوية الأمان</div><h2>رؤوس الأمان وحماية الدخول</h2>
+  <p class="lead">ما لاحظناه من الرؤوس العامة فقط (لم نجرِ أي اختبار اختراق): <code>X-Powered-By: PHP/8.0.30</code>، وهو إصدار منتهي الدعم الأمني منذ 26 نوفمبر 2023. وملف <code>readme.html</code> متاح. وصفحة <code>wp-login.php</code> عامة. ولا توجد رؤوس HSTS ولا X-Frame-Options ولا nosniff ولا Referrer-Policy.</p>
+  <h3>1) ‎.htaccess‎ (LiteSpeed/Apache): يُضاف أعلى الملف</h3>
+<pre># --- Kian security headers ---
+&lt;IfModule mod_headers.c&gt;
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+  Header unset X-Powered-By
+&lt;/IfModule&gt;
+# إخفاء ملفات تكشف الإصدار
+&lt;FilesMatch "^(readme\.html|license\.txt|wp-config-sample\.php)$"&gt;
+  Require all denied
+&lt;/FilesMatch&gt;
+# منع xmlrpc نهائيًا (يُعيد 405 حاليًا، الأفضل حظره)
+&lt;Files xmlrpc.php&gt;
+  Require all denied
+&lt;/Files&gt;</pre>
+  <h3>2) Cloudflare (موجود أصلاً)</h3>
+  <ul class="clean">
+    <li>قاعدة WAF: <code>(http.request.uri.path contains "/wp-login.php")</code> مع Managed Challenge، أو السماح فقط لعناوين IP المكتب.</li>
+    <li>Rate Limiting: أكثر من 5 طلبات في الدقيقة على wp-login يعني حظر 10 دقائق.</li>
+    <li>تفعيل «Always Use HTTPS» و «HSTS» من لوحة SSL/TLS.</li>
+  </ul>
+  <h3>3) في لوحة Hostinger</h3>
+  <ul class="clean"><li>ترقية PHP إلى 8.3، بعد اختبار Elementor وRedux وkian-projects على Staging.</li><li>تحقق ثنائي (2FA) لكل حسابات المدراء، وحذف الحسابات غير المستخدمة.</li><li>نسخ احتياطي يومي خارج الخادم.</li></ul>
+</div></section>
+
+<section id="k7"><div class="wrap">
+  <div class="eyebrow">K7</div><h2>الأداء</h2>
+  <table><tr><th>المؤشر</th><th>قياسنا (4 ديسمبر)</th><th>الهدف</th></tr>
+  <tr><td>حجم الرئيسية</td><td>3.9MB · 53 طلباً</td><td>أقل من 1.5MB · أقل من 35 طلباً</td></tr>
+  <tr><td>حجم «ذا سويت»</td><td>4.8MB · 62 طلباً</td><td>أقل من 1.8MB</td></tr>
+  <tr><td>زمن الاستجابة الأولى (TTFB)</td><td>1.1 – 1.3 ثانية</td><td>أقل من 0.4 ثانية (تخزين HTML في Cloudflare)</td></tr>
+  <tr><td>التحميل الكامل</td><td>4.7 ثانية ديسكتوب · 5.1 ثانية جوال</td><td>أقل من ثانيتين</td></tr></table>
+  <p>الخطوات: تحويل الصور إلى AVIF/WebP بعرض 1600px كحد أقصى، و<code>loading="lazy"</code> لكل صور المعرض ما عدا الأولى، وتأجيل سكربتات GTM غير الحرجة، وتحميل مسبق لخط العناوين فقط.</p>
+</div></section>
+
+<section id="k8"><div class="wrap">
+  <div class="eyebrow">K8</div><h2>التتبع: حاوية واحدة وأحداث موحّدة</h2>
+  <p class="lead">الصفحة تحمّل حاويتين: GTM-K7X94DG و GTM-NS88GJFC. نُبقي حاوية واحدة، ونعتمد الأحداث التالية:</p>
+<pre>dataLayer.push({event:'lead_submit',  project:'the-suite', form:'popup|maysan|contact', purpose:'سكن|استثمار', payment:'كاش|تمويل'});
+dataLayer.push({event:'whatsapp_click', project:'clover'});
+dataLayer.push({event:'call_click',     number:'920009707'});
+dataLayer.push({event:'book_visit',     project:'grand-loft'});
+dataLayer.push({event:'unit_view',      project:'the-suite', unit:'مبنى 3 · A', price:370000});</pre>
+</div></section>
+
+<section id="k9"><div class="wrap">
+  <div class="eyebrow">K9</div><h2>التصحيحات اللغوية</h2>
+  <table><tr><th>الحالي</th><th>الصواب</th><th>المكان</th></tr>
+  <tr><td>سوف يتم التوصل معكم في أقرب وقت ممكن</td><td>سيتواصل معك فريقنا في أقرب وقت</td><td>النموذج المنبثق</td></tr>
+  <tr><td>قم بملء نموذج التسجيل أعلااه</td><td>املأ نموذج التسجيل أعلاه</td><td>/landing-agent</td></tr>
+  <tr><td>privacy policy</td><td>سياسة الخصوصية</td><td>التذييل</td></tr>
+  <tr><td>الشروط والاحكام</td><td>الشروط والأحكام</td><td>التذييل</td></tr>
+  <tr><td>قائمة التخصصات مكرّرة (القانون، الإعلام… مرتين)</td><td>قائمة واحدة مرتبة أبجدياً، مع حقل «أخرى»</td><td>/jobs</td></tr></table>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">أُعدّ من فحص سلبي للصفحات العامة في 4 ديسمبر 2026. لا يتضمن أي محاولة دخول أو اختبار اختراق.</div></footer>
+</body></html>
